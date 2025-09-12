@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { ProductoService } from './producto.service';
 import { CrearProductoDTO } from './producto.dto';
 import { Producto } from './producto.entity';
@@ -21,6 +21,19 @@ export class ProductoController {
         return this.productoService.obtenerTodos();
 
     }
+
+    @Patch(':id/stock')
+    async actualizarStock(
+
+        @Param('id') id:number,
+        @Body('stock') stock: number,
+
+    ): Promise<Producto> {
+
+        return this.productoService.actualizarStock(id, stock);
+
+    }
+
 
 
 }

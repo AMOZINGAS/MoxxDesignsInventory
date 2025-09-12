@@ -36,6 +36,21 @@ export class ProductoService {
 
     }
 
+    async actualizarStock(id: number, stock: number): Promise<Producto>{
+
+        const producto = await this.productoRepo.findOneBy( { id } );
+
+        if(!producto){
+
+            throw new Error('Producto no encontrado');
+
+        }
+
+        producto.stock = stock;
+        return this.productoRepo.save(producto);
+
+    }
+
     
 
 }
